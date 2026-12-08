@@ -40,8 +40,8 @@ const TIERS = [
 loadDB().then(() => {
   const el = document.getElementById('main');
   const q = document.getElementById('q'), fg = document.getElementById('f-genre');
-  const CC = {'日本': 'JPN', 'スコットランド': 'SCO'};
-  const ccode = c => CC[c] || c || '';
+  const CC = {'スコットランド': 'SCO'};
+  const ccode = c => !c || c === '日本' ? '' : (CC[c] || c);
   const genres = [...new Set(DB.artists.flatMap(a => a.genre_tags || []))].sort();
   genres.forEach(g => fg.insertAdjacentHTML('beforeend', `<option>${g}</option>`));
   const draw = () => {

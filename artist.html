@@ -24,8 +24,8 @@
 loadDB().then(() => {
   const a = artistById(qs.get('id'));
   const el = document.getElementById('main');
-  const CC = {'日本': 'JPN', 'スコットランド': 'SCO'};
-  const ccode = c => CC[c] || c || '';
+  const CC = {'スコットランド': 'SCO'};
+  const ccode = c => !c || c === '日本' ? '' : (CC[c] || c);
   if (!a) { el.innerHTML = '<p class="empty">アーティストが見つかりませんでした。</p>'; return; }
   document.title = a.name + '｜POSTROCK JAPAN';
   const mine = upcomingEvents(ev => (ev.artist_ids || []).includes(a.id));
