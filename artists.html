@@ -40,6 +40,8 @@ const TIERS = [
 loadDB().then(() => {
   const el = document.getElementById('main');
   const q = document.getElementById('q'), fg = document.getElementById('f-genre');
+  const CC = {'日本': 'JPN', 'スコットランド': 'SCO'};
+  const ccode = c => CC[c] || c || '';
   const genres = [...new Set(DB.artists.flatMap(a => a.genre_tags || []))].sort();
   genres.forEach(g => fg.insertAdjacentHTML('beforeend', `<option>${g}</option>`));
   const draw = () => {
@@ -54,7 +56,7 @@ loadDB().then(() => {
       html += `<div class="month-head">${label}（${list.length}）</div><ul class="list-simple">`;
       for (const a of list) {
         const n = upcomingEvents(ev => (ev.artist_ids || []).includes(a.id)).length;
-        const meta = [a.country || '', (a.genre_tags || []).join(' / ')].filter(Boolean).join(' ／ ');
+        const meta = [ccode(a.country), (a.genre_tags || []).join(' / ')].filter(Boolean).join(' ／ ');
         html += `<li><a href="artist.html?id=${encodeURIComponent(a.id)}">${esc(a.name)}</a>
           <span class="sub">${meta ? esc(meta) + ' ／ ' : ''}今後の公演 ${n} 件</span></li>`;
       }
